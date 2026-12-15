@@ -155,10 +155,9 @@ DAYS.forEach(d=>d.stops.forEach(s=>{s.days=[d.n];if(GEN[s.name])s.ill=`img/ill/$
 /* 還沒排進行程、但想放在總覽地圖上的地點(Alice 蒐集 + 熱門推薦) */
 const CANDIDATES=['haejigae','jamae','samda','malhouse','bhc','bagel','camellia','sorang','udo','hill1100','halla','rainbow','dodu','blackpork','woojin','daewon','tteok'].map(k=>S(k,{note:'推薦行程'}));
 
-/* 住宿(三晚,範例) */
+/* 住宿(第 1–2 晚同一間,合併一格) */
 const STAYS=[
- {n:1,date:'02.08 → 02.09',region:'北',name:'天狼星酒店',ko:'호텔시리우스',ph:'064-743-1147',addr:'제주특별자치도 제주시 도령로 133',ci:'15:00',co:'11:00',code:'--',room:'房間分配待填'},
- {n:2,date:'02.09 → 02.10',region:'北',name:'天狼星酒店',ko:'호텔시리우스',ph:'064-743-1147',addr:'제주특별자치도 제주시 도령로 133',ci:'15:00',co:'11:00',code:'--',room:'房間分配待填'},
+ {n:'1–2',date:'02.08 → 02.10',region:'北',name:'天狼星酒店',ko:'호텔시리우스',ph:'064-743-1147',addr:'제주특별자치도 제주시 도령로 133',ci:'15:00',co:'11:00',code:'--',room:'房間分配待填'},
  {n:3,date:'02.10 → 02.11',region:'北',name:'君悅酒店',ko:'그랜드 하얏트 제주',ph:'1533-1234',addr:'제주특별자치도 제주시 노연로 12',ci:'--:--',co:'--:--',code:'--',room:'房間分配待填'}
 ];
 

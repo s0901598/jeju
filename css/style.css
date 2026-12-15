@@ -1041,3 +1041,5 @@ html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:
 :root{--P:254px}
 .card{height:240px}
 .card .ad.ph{min-height:36px}
+
+.fc.stay .pill,.fc.stay .rgchip{white-space:nowrap}
