@@ -1043,3 +1043,5 @@ html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:
 .card .ad.ph{min-height:36px}
 
 .fc.stay .pill,.fc.stay .rgchip{white-space:nowrap}
+
+.spot .cr{font-size:10.5px;line-height:1.35;color:var(--muted);margin-top:4px}

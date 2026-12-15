@@ -23,6 +23,7 @@ function spotCard(s,cls){
     <div class="ad"><span class="at">📍 ${s.addr}</span>${btn('copy',s.addr,'複製地址')}</div>
     ${s.ph?`<div class="ad ph"><span class="at">📞 ${s.ph}</span>${btn('copy',s.ph,'複製電話')}</div>`:''}
     ${spotInfo(s)}
+    ${s.cr?`<div class="cr">📷 ${s.cr}</div>`:''}
     <div class="ft"><span class="nt">${nt||'—'}</span><a class="go" href="#" data-lat="${s.lat}" data-lon="${s.lon}" data-name="${s.ko||s.name}" data-addr="${s.addr}" data-ph="${s.ph||''}">導航 ›</a></div></div></div>`}
 
 /* ========== 放大的地圖視窗:縮放、拖動、點行程點看資訊、切換插畫地圖 / 真實地圖 ========== */
