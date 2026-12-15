@@ -26,6 +26,7 @@ const P={
  rainbow:{ty:'spot',name:'道頭彩虹海岸道路',ko:'도두동 무지개해안도로',addr:'제주특별자치도 제주시 도두일동 1734',lon:126.4715,lat:33.5091,img:'img/rainbow.jpg'},
  dodu:{ty:'spot',name:'道頭峰',ko:'도두봉',addr:'제주특별자치도 제주시 도두항길 4-17',lon:126.4683,lat:33.5080,img:'img/dodu.jpg'},
  blackpork:{ty:'food',name:'黑豬肉一條街',ko:'흑돼지거리',addr:'제주특별자치도 제주시 건입동',lon:126.5268,lat:33.5158,img:'img/blackpork.jpg',pos:'50% 35%'},
+ odeurang:{ty:'food',name:'Odeurang 麵包店(咸德店)',ko:'오드랑베이커리 함덕점',ph:'064-784-5404',addr:'제주특별자치도 제주시 조천읍 조함해안로 552-3',lon:126.6715,lat:33.5421,img:'img/odeurang.jpg'},
  woojin:{ty:'food',name:'解酒湯(友珍)',ko:'우진해장국',ph:'064-757-3393',addr:'제주특별자치도 제주시 서사로 11',lon:126.5199,lat:33.5115,img:'img/woojin.jpg'},
  tteok:{ty:'food',name:'老奶奶橘子麻糬(偶來市場內)',ko:'할머니떡집 오메기떡',ph:'0507-1353-6210',addr:'제주특별자치도 서귀포시 중앙로42번길 24',lon:126.5642,lat:33.2486,img:'img/tteok.jpg'},
  daewon:{ty:'food',name:'鮑魚海鮮鍋(大元家)',ko:'대원가',ph:'064-753-3030',addr:'제주특별자치도 제주시 도남로16길 15',lon:126.5269,lat:33.4915,img:'img/daewon.jpg'},
@@ -108,7 +109,7 @@ const ZH={
 '킹크랩':'帝王蟹','대게':'松葉蟹','감자탕':'馬鈴薯排骨湯','뼈해장국':'豬骨醒酒湯','해물탕':'海鮮鍋','갈치조림':'燉白帶魚','전복':'鮑魚','제주오메기떡':'濟州小米年糕','감귤모찌':'柑橘麻糬','제주떡집':'濟州年糕店'
 };
 Object.entries(INFO).forEach(([k,v])=>{P[k].info=v});
-const MORE={"airport":1,"bagel":3,"blackpork":1,"camellia":2,"cheonjiyeon":1,"daewon":1,"dodu":1,"dongmun":3,"folk":2,"haejigae":3,"halla":1,"hallim":2,"hill1100":3,"hyatt":1,"jeongbang":1,"jusang":3,"malhouse":2,"minsok":1,"olle":3,"rainbow":2,"samda":1,"sanbang":2,"seongsan":2,"seopji":3,"sirius":2,"sorang":2,"spa":1,"tteok":2,"woljip":3,"woojin":2,"yongdu":2};
+const MORE={"airport":1,"bagel":3,"blackpork":1,"camellia":2,"cheonjiyeon":1,"daewon":1,"dodu":1,"dongmun":3,"folk":2,"haejigae":3,"halla":1,"hallim":2,"hill1100":3,"hyatt":1,"jeongbang":1,"jusang":3,"malhouse":2,"minsok":1,"odeurang":2,"olle":3,"rainbow":2,"samda":1,"sanbang":2,"seongsan":2,"seopji":3,"sirius":2,"sorang":2,"spa":1,"tteok":2,"woljip":3,"woojin":2,"yongdu":2};
 Object.entries(MORE).forEach(([k,n])=>{P[k].imgs=[P[k].img,...Array.from({length:n},(_,i)=>`img/${k}_${i+2}.jpg`)]});
 /* 卡片底圖(水彩插圖,存在 img/ill/;還沒生的景點就沒有底圖) */
 ['airport','crab','hallim','haejigae','minsok','hill1100','camellia','olle','jeongbang','blackpork','seongsan','manjang','folk','mokgwana','samda','bhc','dongmun','emart','spa'].forEach(k=>{P[k].ill=`img/ill/${k}.webp`});
@@ -153,7 +154,7 @@ P.hyatt.ill='img/ill/hotel.webp';
 const GEN={'飯店(待填)':'hotel','早餐(待填)':'breakfast','按摩(待填)':'massage','晚餐(待填)':'dinner'};
 DAYS.forEach(d=>d.stops.forEach(s=>{s.days=[d.n];if(GEN[s.name])s.ill=`img/ill/${GEN[s.name]}.webp`;if(s.name==='君悅酒店')s.ill='img/ill/hotel.webp'}));
 /* 還沒排進行程、但想放在總覽地圖上的地點(Alice 蒐集 + 熱門推薦) */
-const CANDIDATES=['haejigae','jamae','samda','malhouse','bhc','bagel','camellia','sorang','udo','hill1100','halla','rainbow','dodu','blackpork','woojin','daewon','tteok'].map(k=>S(k,{note:'推薦行程'}));
+const CANDIDATES=['haejigae','jamae','samda','malhouse','bhc','bagel','camellia','sorang','udo','hill1100','halla','rainbow','dodu','blackpork','woojin','daewon','tteok','odeurang'].map(k=>S(k,{note:'推薦行程'}));
 
 /* 住宿(第 1–2 晚同一間,合併一格) */
 const STAYS=[
