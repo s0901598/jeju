@@ -29,18 +29,18 @@ const P={
  woojin:{ty:'food',name:'解酒湯(友珍)',ko:'우진해장국',ph:'064-757-3393',addr:'제주특별자치도 제주시 서사로 11',lon:126.5199,lat:33.5115,img:'img/woojin.jpg'},
  tteok:{ty:'food',name:'老奶奶橘子麻糬(偶來市場內)',ko:'할머니떡집 오메기떡',ph:'0507-1353-6210',addr:'제주특별자치도 서귀포시 중앙로42번길 24',lon:126.5642,lat:33.2486,img:'img/tteok.jpg'},
  daewon:{ty:'food',name:'鮑魚海鮮鍋(大元家)',ko:'대원가',ph:'064-753-3030',addr:'제주특별자치도 제주시 도남로16길 15',lon:126.5269,lat:33.4915,img:'img/daewon.jpg'},
- crab:{ty:'food',name:'最棒帝王蟹(엉아크랩)',ko:'제주대게엉아크랩쭈이빵',ph:'0507-1347-8899',addr:'제주특별자치도 제주시 연동7길 42',lon:126.4906,lat:33.4863},
- minsok:{ty:'food',name:'民俗馬鈴薯排骨湯',ko:'민속감자탕',ph:'064-749-7959',addr:'제주특별자치도 제주시 삼무로9길 26',lon:126.4946,lat:33.4914},
- hallim:{ty:'spot',name:'翰林公園',ko:'한림공원',ph:'064-796-0001',addr:'제주특별자치도 제주시 한림읍 한림로 300',lon:126.2403,lat:33.3894},
- jeongbang:{ty:'spot',name:'正房瀑布',ko:'정방폭포',ph:'064-733-1530',addr:'제주특별자치도 서귀포시 칠십리로214번길 37',lon:126.5716,lat:33.2449},
+ crab:{img:'img/crab.jpg',ty:'food',name:'最棒帝王蟹(엉아크랩)',ko:'제주대게엉아크랩쭈이빵',ph:'0507-1347-8899',addr:'제주특별자치도 제주시 연동7길 42',lon:126.4906,lat:33.4863},
+ minsok:{img:'img/minsok.jpg',ty:'food',name:'民俗馬鈴薯排骨湯',ko:'민속감자탕',ph:'064-749-7959',addr:'제주특별자치도 제주시 삼무로9길 26',lon:126.4946,lat:33.4914},
+ hallim:{img:'img/hallim.jpg',ty:'spot',name:'翰林公園',ko:'한림공원',ph:'064-796-0001',addr:'제주특별자치도 제주시 한림읍 한림로 300',lon:126.2403,lat:33.3894},
+ jeongbang:{img:'img/jeongbang.jpg',ty:'spot',name:'正房瀑布',ko:'정방폭포',ph:'064-733-1530',addr:'제주특별자치도 서귀포시 칠십리로214번길 37',lon:126.5716,lat:33.2449},
  manjang:{ty:'spot',name:'萬丈窟',ko:'만장굴',addr:'제주특별자치도 제주시 구좌읍 만장굴길 182',lon:126.7714,lat:33.5284},
- samda:{ty:'food',name:'三多名家(自助精肉海鮮)',ko:'삼다명가',ph:'0507-1323-4321',addr:'제주특별자치도 서귀포시 성산읍 섭지코지로25번길 34 1층',lon:126.9196,lat:33.4421},
- folk:{ty:'spot',name:'濟州民俗村',ko:'제주민속촌',ph:'0507-1457-4502',addr:'제주특별자치도 서귀포시 표선면 민속해안로 631-34',lon:126.8421,lat:33.3244},
- hyatt:{ty:'stay',name:'君悅酒店',ko:'그랜드 하얏트 제주',ph:'1533-1234',addr:'제주특별자치도 제주시 노연로 12',lon:126.4813,lat:33.4852},
- sirius:{ty:'stay',name:'天狼星酒店',ko:'호텔시리우스',ph:'064-743-1147',addr:'제주특별자치도 제주시 도령로 133',lon:126.4910,lat:33.4934,ill:'img/ill/hotel.webp'},
- spa:{ty:'spot',name:'君悅汗蒸幕(6 樓찜질스파)',ko:'그랜드 하얏트 제주 찜질스파',ph:'1533-1234',addr:'제주특별자치도 제주시 노연로 12 6층',lon:126.4813,lat:33.4852},
+ samda:{img:'img/samda.jpg',ty:'food',name:'三多名家(自助精肉海鮮)',ko:'삼다명가',ph:'0507-1323-4321',addr:'제주특별자치도 서귀포시 성산읍 섭지코지로25번길 34 1층',lon:126.9196,lat:33.4421},
+ folk:{img:'img/folk.jpg',ty:'spot',name:'濟州民俗村',ko:'제주민속촌',ph:'0507-1457-4502',addr:'제주특별자치도 서귀포시 표선면 민속해안로 631-34',lon:126.8421,lat:33.3244},
+ hyatt:{img:'img/hyatt.jpg',ty:'stay',name:'君悅酒店',ko:'그랜드 하얏트 제주',ph:'1533-1234',addr:'제주특별자치도 제주시 노연로 12',lon:126.4813,lat:33.4852},
+ sirius:{img:'img/sirius.jpg',ty:'stay',name:'天狼星酒店',ko:'호텔시리우스',ph:'064-743-1147',addr:'제주특별자치도 제주시 도령로 133',lon:126.4910,lat:33.4934,ill:'img/ill/hotel.webp'},
+ spa:{img:'img/spa.jpg',ty:'spot',name:'君悅汗蒸幕(6 樓찜질스파)',ko:'그랜드 하얏트 제주 찜질스파',ph:'1533-1234',addr:'제주특별자치도 제주시 노연로 12 6층',lon:126.4813,lat:33.4852},
  mokgwana:{ty:'spot',name:'濟州牧官衙',ko:'제주목 관아',ph:'064-710-6717',addr:'제주특별자치도 제주시 관덕로 25',lon:126.5218,lat:33.5140},
- emart:{ty:'food',name:'易買得超市(新濟州店)',ko:'이마트 신제주점',ph:'064-798-1234',addr:'제주특별자치도 제주시 1100로 3348',lon:126.4803,lat:33.4850}
+ emart:{img:'img/emart.jpg',ty:'food',name:'易買得超市(新濟州店)',ko:'이마트 신제주점',ph:'064-798-1234',addr:'제주특별자치도 제주시 1100로 3348',lon:126.4803,lat:33.4850}
 };
 /* 營業時間 / 特色關鍵字 / 菜單與價格(來源:Naver 地圖,2026/11 查詢;春節期間可能不同,出發前請再確認) */
 const WKS='一二三四五六日';
@@ -108,7 +108,7 @@ const ZH={
 '킹크랩':'帝王蟹','대게':'松葉蟹','감자탕':'馬鈴薯排骨湯','뼈해장국':'豬骨醒酒湯','해물탕':'海鮮鍋','갈치조림':'燉白帶魚','전복':'鮑魚','제주오메기떡':'濟州小米年糕','감귤모찌':'柑橘麻糬','제주떡집':'濟州年糕店'
 };
 Object.entries(INFO).forEach(([k,v])=>{P[k].info=v});
-const MORE={"airport":1,"bagel":3,"blackpork":1,"camellia":2,"cheonjiyeon":1,"daewon":1,"dodu":1,"dongmun":3,"haejigae":3,"halla":1,"hill1100":3,"jusang":3,"malhouse":2,"olle":3,"rainbow":2,"sanbang":2,"seongsan":2,"seopji":3,"sorang":2,"tteok":2,"woljip":3,"woojin":2,"yongdu":2};
+const MORE={"airport":1,"bagel":3,"blackpork":1,"camellia":2,"cheonjiyeon":1,"daewon":1,"dodu":1,"dongmun":3,"folk":2,"haejigae":3,"halla":1,"hallim":2,"hill1100":3,"hyatt":1,"jeongbang":1,"jusang":3,"malhouse":2,"minsok":1,"olle":3,"rainbow":2,"samda":1,"sanbang":2,"seongsan":2,"seopji":3,"sirius":2,"sorang":2,"spa":1,"tteok":2,"woljip":3,"woojin":2,"yongdu":2};
 Object.entries(MORE).forEach(([k,n])=>{P[k].imgs=[P[k].img,...Array.from({length:n},(_,i)=>`img/${k}_${i+2}.jpg`)]});
 /* 卡片底圖(水彩插圖,存在 img/ill/;還沒生的景點就沒有底圖) */
 ['airport','crab','hallim','haejigae','minsok','hill1100','camellia','olle','jeongbang','blackpork','seongsan','manjang','folk','mokgwana','samda','bhc','dongmun','emart','spa'].forEach(k=>{P[k].ill=`img/ill/${k}.webp`});
