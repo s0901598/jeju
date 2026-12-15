@@ -1,4 +1,4 @@
-const PITCH=226;
+const PITCH=254;
 const CC=.32;   /* Day 頁:行程卡停靠的位置(占卡片區高度的比例),越小越靠上 */
 const $=s=>document.querySelector(s);
 const pager=$('#pager'),navEl=$('#nav'),tabsEl=$('#tabs');
@@ -28,9 +28,9 @@ function speak(txt,el){
   const au=new Audio(src);curAudio=au;el.classList.add('busy');
   au.onended=au.onpause=()=>el.classList.remove('busy');
   au.play().catch(()=>{el.classList.remove('busy');fallback()});}
-/* 導航:用「地址」在 Naver Map 搜尋(和複製地址貼到 Naver 是同一個結果);不會自動把本頁換成 Google Map */
-function navigate(lat,lon,name,addr){
-  const q=(addr&&!/待填/.test(addr))?addr:name;
+/* 導航:Naver Map 搜尋關鍵字優先序 = 電話 > 地址 > 名稱(電話最能直接命中店家本身);不會自動把本頁換成 Google Map */
+function navigate(lat,lon,name,addr,ph){
+  const q=ph?ph:(addr&&!/待填/.test(addr))?addr:name;
   const naver=`nmap://search?query=${encodeURIComponent(q)}&appname=io.github.s0901598.jeju`;
   const google=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   let left=false;const onHide=()=>{if(document.hidden)left=true};
@@ -56,7 +56,7 @@ document.addEventListener('click',async e=>{
   else if(e.target.closest('.sp-tg')){e.stopPropagation();const b=e.target.closest('.sp-tg'),sec=b.parentElement,pop=sec.querySelector('.sp-pop'),open=pop.hidden;sec.closest('.spot').querySelectorAll('.sp-pop').forEach(p=>{p.hidden=true;p.parentElement.classList.remove('open')});if(open){pop.hidden=false;sec.classList.add('open')}sec.closest('.spot').classList.toggle('ex',open)}
   else if(e.target.closest('.sp-x')){e.stopPropagation();dismissSpot(e.target.closest('.spot'))}
   else if(e.target.closest('.sp-img img')){e.stopPropagation();if(window.__spotDragT&&performance.now()-window.__spotDragT<350)return;openLightbox(e.target.closest('.sp-img img'))}
-  else if(g){e.preventDefault();e.stopPropagation();navigate(g.dataset.lat,g.dataset.lon,g.dataset.name,g.dataset.addr)}
+  else if(g){e.preventDefault();e.stopPropagation();navigate(g.dataset.lat,g.dataset.lon,g.dataset.name,g.dataset.addr,g.dataset.ph)}
 },true);
 
 
@@ -107,7 +107,7 @@ function cardPager(cards){
 $('#stayList').innerHTML=STAYS.map(s=>`
   <div class="fc stay"><div class="head"><span class="pill">第 ${s.n} 晚</span><span class="dt">${s.date}</span><span class="rgchip">${s.region}部</span></div>
    <div class="nm">${s.name}</div>${s.ko?`<div class="ko">${s.ko}</div>`:''}
-   <div class="ad" style="margin-top:4px">📍 ${s.addr}</div>
+   <div class="ad" style="margin-top:4px">📍 ${s.addr}</div>${s.ph?`<div class="ad" style="margin-top:2px">📞 ${s.ph}</div>`:''}
    <div class="kv"><span>入住</span><span>${s.ci}</span><span>退房</span><span>${s.co}</span><span>訂房代碼</span><span>${s.code}</span><span>房間</span><span>${s.room}</span></div>
    <span class="navbtn">導航 ›</span></div>`).join('');
 
@@ -204,7 +204,8 @@ DAYS.forEach(d=>{
         ${s.ill?`<div class="ill-bg" style="background-image:url(${s.ill})"></div>`:''}<div class="cb"><div class="r1"><span class="nm">${s.name}</span><span class="ty" style="background:${tc}">${tn}</span></div>
         <div class="ko"><span class="kt">${s.ko||'韓文待填'}</span>${s.ko?btn('copy',s.ko,'複製韓文名稱')+btn('play',s.ko,'播放韓文發音'):''}</div>
         <div class="ad"><span class="at">📍 ${s.addr}</span>${btn('copy',s.addr,'複製地址')}</div>
-        <div class="ft"><span class="nt"><span class="lb">內容：</span>${s.note||'—'}</span><a class="go" href="#" data-lat="${s.lat}" data-lon="${s.lon}" data-name="${s.ko||s.name}" data-addr="${s.addr}">導航 ›</a></div></div></div>`}).join('')}<div class="sp"></div></div>
+        ${s.ph?`<div class="ad ph"><span class="at">📞 ${s.ph}</span>${btn('copy',s.ph,'複製電話')}</div>`:''}
+        <div class="ft"><span class="nt"><span class="lb">內容：</span>${s.note||'—'}</span><a class="go" href="#" data-lat="${s.lat}" data-lon="${s.lon}" data-name="${s.ko||s.name}" data-addr="${s.addr}" data-ph="${s.ph||''}">導航 ›</a></div></div></div>`}).join('')}<div class="sp"></div></div>
    </div>
    <div class="map"><div class="mhost"></div><span class="badge r">草案</span><button class="mreset" aria-label="回到全景">◎</button><span class="mexpand"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></span></div>`;
   pager.insertBefore(pg,infoPg);
